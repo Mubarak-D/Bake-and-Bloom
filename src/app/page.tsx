@@ -123,9 +123,9 @@ export default function Home() {
     { src: "/images/hero_brownie.png", alt: "Fudgy brownie texture shot" },
     { src: "/images/classic_brownie.png", alt: "Freshly cut classic squares" },
     { src: "/images/logo.jpg", alt: "Bake & Bloom logo details" },
-    { src: "/images/nutella_brownie.png", alt: "Nutella swirl details" },
-    { src: "/images/triple_chocolate.png", alt: "Triple chocolate chunk texture" },
-    { src: "/images/walnut_brownie.png", alt: "Toasted walnuts on crinkled top" }
+    { src: "/images/nutella_brownie.png", alt: "Rich chocolate brownie closeup" },
+    { src: "/images/triple_chocolate.png", alt: "Double choc-chip brownie texture" },
+    { src: "/images/walnut_brownie.png", alt: "Roasted nuts on crinkled top" }
   ];
 
   return (
@@ -297,7 +297,7 @@ export default function Home() {
                 <p className="text-xs font-semibold text-chocolate-milk uppercase tracking-wider">Today&apos;s Special</p>
                 <h4 className="font-serif text-base font-bold text-chocolate-dark">Classic Fudge Square</h4>
               </div>
-              <span className="bg-caramel text-chocolate-dark font-bold text-xs px-2.5 py-1.5 rounded-full">Rs. 1,600</span>
+              <span className="bg-caramel text-chocolate-dark font-bold text-xs px-2.5 py-1.5 rounded-full">Rs. 150</span>
             </div>
           </div>
         </motion.div>
@@ -708,7 +708,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center">
               <span className="w-8 h-8 rounded-full bg-chocolate-dark text-cream font-bold text-xs flex items-center justify-center mb-3">1</span>
               <h4 className="font-serif text-base font-bold text-chocolate-dark mb-1">Select Brownies</h4>
-              <p className="text-chocolate-milk/75 text-xs">Choose classic fudge, Nutella, triple chocolate, or walnuts.</p>
+              <p className="text-chocolate-milk/75 text-xs">Choose classic, roasted nuts, double choc-chip, or a custom brownie box.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <span className="w-8 h-8 rounded-full bg-chocolate-dark text-cream font-bold text-xs flex items-center justify-center mb-3">2</span>
