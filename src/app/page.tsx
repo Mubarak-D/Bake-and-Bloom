@@ -21,66 +21,61 @@ import {
 } from "lucide-react";
 
 // WhatsApp configuration
-const WHATSAPP_NUMBER = "94771234567"; // Default Sri Lanka format: country code + number (no leading zeroes or +)
-const INSTAGRAM_HANDLE = "bakeandbloom.lk";
+const WHATSAPP_NUMBER = "94768245453"; // Updated Sri Lanka format (0768245453)
+const WHATSAPP_QR_LINK = "https://wa.me/qr/PLV2NDH265YFC1";
 
 // Helper to generate WhatsApp link
 const getWhatsAppUrl = (productName?: string) => {
-  let text = "Hi Bake & Bloom! I'd like to ask about ordering brownies.";
   if (productName) {
-    text = `Hi Bake & Bloom! I'd like to order: *${productName}*. Please send me the price, availability, and delivery details.`;
+    const text = `Hi Bake & Bloom! I'd like to order: *${productName}*. Please send me the price, availability, and delivery details.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   }
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return WHATSAPP_QR_LINK;
 };
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [feedbackName, setFeedbackName] = useState("");
+  const [feedbackRating, setFeedbackRating] = useState(5);
+  const [feedbackText, setFeedbackText] = useState("");
+  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
   const bestSellers = [
     {
       id: "classic",
       name: "Classic Chocolate Brownie",
       description: "Rich, dark chocolate fudgy brownie with a signature shiny crinkly crust.",
-      price: "Rs. 1,600",
-      priceLabel: "Starting from",
+      price: "Rs. 150 each",
+      priceLabel: "Price",
       image: "/images/classic_brownie.png",
-      tag: "Best Seller"
-    },
-    {
-      id: "nutella",
-      name: "Nutella Swirl Brownie",
-      description: "Our classic fudgy brownie swirled with generous layers of premium creamy Nutella.",
-      price: "Rs. 1,900",
-      priceLabel: "Starting from",
-      image: "/images/nutella_brownie.png",
-      tag: "Crowd Favorite"
-    },
-    {
-      id: "triple",
-      name: "Triple Chocolate Brownie",
-      description: "Loaded with dark, milk, and white Belgian chocolate chunks for the ultimate experience.",
-      price: "Rs. 2,100",
-      priceLabel: "Starting from",
-      image: "/images/triple_chocolate.png",
-      tag: "Rich & Indulgent"
-    },
-    {
-      id: "walnut",
-      name: "Toasted Walnut Brownie",
-      description: "Fudgy chocolate brownie topped with toasted walnut halves for a crunchy contrast.",
-      price: "Rs. 1,900",
-      priceLabel: "Starting from",
-      image: "/images/walnut_brownie.png",
-      tag: "Classic Crunch"
+      tag: "Signature Classic"
     },
     {
       id: "giftbox",
-      name: "Gourmet Assorted Gift Box",
-      description: "A premium, hand-tied bakery box of 6 or 12 assorted brownie flavors, perfect for sharing.",
-      price: "Rs. 2,800",
-      priceLabel: "Starting from",
+      name: "Small Brownie Box (10 pieces)",
+      description: "A customized assortment of our premium fudgy brownies, perfect for sharing.",
+      price: "Rs. 400",
+      priceLabel: "Price (Customizable)",
       image: "/images/hero_brownie.png",
-      tag: "Perfect Gift"
+      tag: "Best Value"
+    },
+    {
+      id: "nuts",
+      name: "Roasted Nuts Brownie",
+      description: "Classic fudgy brownie topped with a generous layer of mixed roasted nuts.",
+      price: "Rs. 180 each",
+      priceLabel: "Price",
+      image: "/images/walnut_brownie.png",
+      tag: "Crunchy Delight"
+    },
+    {
+      id: "doublechoc",
+      name: "Double Choc-Chip Brownie",
+      description: "Fudgy base loaded with extra milk and dark chocolate chips for double the indulgence.",
+      price: "Rs. 170 each",
+      priceLabel: "Price",
+      image: "/images/triple_chocolate.png",
+      tag: "Rich & Indulgent"
     }
   ];
 
@@ -97,14 +92,32 @@ export default function Home() {
     { title: "Premium Ingredients", desc: "Crafted using premium chocolate, real butter, and zero preservatives.", icon: Info },
     { title: "Perfect for Gifts", desc: "Elegant, clean packaging tied with a satin ribbon and personalized notes.", icon: Gift },
     { title: "Homemade with Love", desc: "Authentic, perfected home kitchen recipe bringing joy to every bite.", icon: Heart },
-    { title: "Reliable Delivery", desc: "Hand-delivered fresh across Colombo & suburbs with direct contact.", icon: Truck }
+    { title: "Reliable Delivery", desc: "Hand-delivered fresh across Galle & suburbs with direct contact.", icon: Truck }
   ];
 
   const reviews = [
-    { name: "A.S.", location: "Colombo 07", text: "The best brownies I've ever had in Sri Lanka! Incredibly fudgy, moist, and not overly sweet. The Nutella one is out of this world." },
-    { name: "M.F.", location: "Dehiwala", text: "Ordered the Assorted Gift Box for my sister's anniversary. The packaging looked incredibly premium, and the brownies were warm and fresh!" },
-    { name: "K.D.", location: "Rajagiriya", text: "Bake & Bloom has become our go-to dessert for weekend cravings. You can taste the quality of the premium chocolate they use. 10/10." }
+    { name: "A.S.", location: "Galle Fort", text: "The best brownies I've ever had! Incredibly fudgy, moist, and not overly sweet. The Roasted Nuts one is out of this world." },
+    { name: "M.F.", location: "Karapitiya", text: "Ordered the Small Brownie Box for my sister's anniversary. The packaging looked incredibly premium, and the brownies were warm and fresh!" }
   ];
+
+  const handleFeedbackSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!feedbackName.trim() || !feedbackText.trim()) return;
+    
+    const stars = "★".repeat(feedbackRating) + "☆".repeat(5 - feedbackRating);
+    const text = `Hi Bake & Bloom! I'd like to share my feedback:\n\n*Name*: ${feedbackName}\n*Rating*: ${stars} (${feedbackRating}/5)\n*Feedback*: ${feedbackText}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    
+    window.open(whatsappUrl, "_blank");
+    setFeedbackSubmitted(true);
+    
+    setTimeout(() => {
+      setFeedbackName("");
+      setFeedbackRating(5);
+      setFeedbackText("");
+      setFeedbackSubmitted(false);
+    }, 3000);
+  };
 
   const galleryImages = [
     { src: "/images/hero_brownie.png", alt: "Fudgy brownie texture shot" },
@@ -256,7 +269,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-caramel" />
-              <span>Colombo & Suburbs Delivery</span>
+              <span>Galle & Suburbs Delivery</span>
             </div>
           </div>
         </motion.div>
@@ -493,49 +506,143 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews / Testimonials Section */}
+      {/* Reviews & Feedback Section */}
       <section id="reviews" className="bg-chocolate-dark text-cream py-16 md:py-24 px-4 md:px-8 border-t border-chocolate-milk/20">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-caramel font-bold text-xs uppercase tracking-widest">Social Proof</span>
+            <span className="text-caramel font-bold text-xs uppercase tracking-widest">Feedback & Reviews</span>
             <h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight text-cream-light mt-2 mb-4">
-              Real Reviews from Real Foodies
+              What Our Customers Say
             </h2>
             <p className="text-cream/70 text-sm leading-relaxed">
-              Read feedback from dessert lovers who pre-order our signature boxes.
+              Read review highlights from brownie lovers in Galle or submit your own feedback directly to us!
             </p>
           </div>
 
-          {/* Testimonial Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {reviews.map((rev, idx) => (
-              <div 
-                key={idx}
-                className="bg-chocolate-milk/40 border border-chocolate-milk/20 p-8 rounded-2xl shadow-lg relative flex flex-col justify-between"
-              >
-                {/* Quote details */}
-                <div>
-                  <div className="flex items-center gap-1 text-caramel mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-caramel stroke-none" />
-                    ))}
-                  </div>
-                  <p className="text-cream/90 text-sm sm:text-base leading-relaxed italic font-light mb-6">
-                    &ldquo;{rev.text}&rdquo;
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 border-t border-cream/10 pt-4">
-                  <div className="w-8 h-8 rounded-full bg-cream/10 flex items-center justify-center text-xs font-bold text-caramel uppercase tracking-wider">
-                    {rev.name}
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Column: Curated Testimonials */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <h3 className="font-serif text-xl font-bold text-cream-light mb-2">Customer Highlights</h3>
+              {reviews.map((rev, idx) => (
+                <div 
+                  key={idx}
+                  className="bg-chocolate-milk/20 border border-chocolate-milk/10 p-6 rounded-2xl shadow-md flex flex-col justify-between"
+                >
                   <div>
-                    <h4 className="text-xs font-bold text-cream-light">{rev.name}</h4>
-                    <p className="text-[10px] text-cream/50">{rev.location}</p>
+                    <div className="flex items-center gap-1 text-caramel mb-3">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-caramel stroke-none" />
+                      ))}
+                    </div>
+                    <p className="text-cream/90 text-sm sm:text-base leading-relaxed italic font-light mb-4">
+                      &ldquo;{rev.text}&rdquo;
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 border-t border-cream/5 pt-3">
+                    <div className="w-8 h-8 rounded-full bg-cream/10 flex items-center justify-center text-xs font-bold text-caramel uppercase tracking-wider">
+                      {rev.name}
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-cream-light">{rev.name}</h4>
+                      <p className="text-[10px] text-cream/50">{rev.location}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            {/* Right Column: Feedback Form */}
+            <div className="lg:col-span-5 bg-chocolate-milk/10 border border-chocolate-milk/20 p-8 rounded-2xl shadow-xl">
+              <h3 className="font-serif text-xl font-bold text-cream-light mb-2">Share Your Experience</h3>
+              <p className="text-cream/70 text-xs mb-6">
+                Your feedback helps us bake better. Fill in the details below to send us your review via WhatsApp.
+              </p>
+              
+              {feedbackSubmitted ? (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="bg-caramel/10 border border-caramel/30 rounded-xl p-6 text-center flex flex-col items-center justify-center min-h-[250px]"
+                >
+                  <div className="w-12 h-12 rounded-full bg-caramel/20 flex items-center justify-center text-caramel mb-4">
+                    <Sparkles className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-serif text-lg font-bold text-cream-light mb-2">Feedback Drafted!</h4>
+                  <p className="text-cream/80 text-xs max-w-[250px] leading-relaxed">
+                    WhatsApp has been opened to submit your review. Thank you for your support!
+                  </p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleFeedbackSubmit} className="flex flex-col gap-4">
+                  {/* Name Input */}
+                  <div>
+                    <label htmlFor="feedback-name" className="block text-xs font-medium text-cream/80 mb-1.5">
+                      Your Name
+                    </label>
+                    <input 
+                      type="text" 
+                      id="feedback-name"
+                      required
+                      value={feedbackName}
+                      onChange={(e) => setFeedbackName(e.target.value)}
+                      placeholder="e.g. Sarah"
+                      className="w-full bg-chocolate-dark/50 border border-chocolate-milk/30 rounded-xl px-4 py-2.5 text-sm text-cream placeholder-cream/30 focus:outline-none focus:border-caramel transition-colors"
+                    />
+                  </div>
+
+                  {/* Star Rating Select */}
+                  <div>
+                    <span className="block text-xs font-medium text-cream/80 mb-1.5">
+                      Rating
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setFeedbackRating(star)}
+                          className="p-1 -ml-1 transition-transform hover:scale-110 focus:outline-none"
+                        >
+                          <Star 
+                            className={`w-7 h-7 transition-colors ${
+                              star <= feedbackRating 
+                                ? "fill-caramel text-caramel" 
+                                : "text-cream/20"
+                            }`} 
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Review Textarea */}
+                  <div>
+                    <label htmlFor="feedback-text" className="block text-xs font-medium text-cream/80 mb-1.5">
+                      Your Review
+                    </label>
+                    <textarea 
+                      id="feedback-text"
+                      required
+                      rows={4}
+                      value={feedbackText}
+                      onChange={(e) => setFeedbackText(e.target.value)}
+                      placeholder="What did you love about our brownies?"
+                      className="w-full bg-chocolate-dark/50 border border-chocolate-milk/30 rounded-xl px-4 py-2.5 text-sm text-cream placeholder-cream/30 focus:outline-none focus:border-caramel transition-colors resize-none"
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    className="w-full bg-caramel hover:bg-caramel-hover text-chocolate-dark font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 mt-2 transition-colors active:scale-[0.98] shadow-md"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-chocolate-dark stroke-none" />
+                    <span>Submit via WhatsApp</span>
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -628,7 +735,7 @@ export default function Home() {
               <MapPin className="w-4 h-4 text-caramel shrink-0 mt-0.5" />
               <div>
                 <h5 className="font-bold text-chocolate-dark mb-0.5">Delivery Areas</h5>
-                <p className="font-normal text-[11px]">Serving Colombo, Dehiwala, Mount Lavinia, Rajagiriya, and immediate suburbs.</p>
+                <p className="font-normal text-[11px]">Pickup and delivery available in Galle & Suburbs.</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
@@ -648,22 +755,13 @@ export default function Home() {
           </div>
 
           {/* Large Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+          <div className="flex items-center justify-center w-full">
             <a 
               href={getWhatsAppUrl()}
-              className="bg-chocolate-dark hover:bg-chocolate-milk text-cream text-sm font-bold py-3.5 px-8 rounded-full flex items-center justify-center gap-2 transition-all w-full sm:w-auto shadow-md"
+              className="bg-chocolate-dark hover:bg-chocolate-milk text-cream text-sm font-bold py-4 px-10 rounded-full flex items-center justify-center gap-2.5 transition-all w-full sm:w-auto shadow-md hover:shadow-lg active:scale-98"
             >
-              <MessageCircle className="w-4 h-4 fill-cream stroke-none" />
-              <span>Chat on WhatsApp</span>
-            </a>
-            <a 
-              href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-cream border border-chocolate-milk/25 text-chocolate-dark hover:bg-chocolate-milk/5 text-sm font-semibold py-3.5 px-8 rounded-full flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
-            >
-              <Camera className="w-4 h-4 text-chocolate-milk" />
-              <span>Follow on Instagram</span>
+              <MessageCircle className="w-5 h-5 fill-cream stroke-none" />
+              <span>Order on WhatsApp</span>
             </a>
           </div>
 
@@ -674,9 +772,14 @@ export default function Home() {
       <footer className="bg-chocolate-dark text-cream/70 py-8 px-4 md:px-8 border-t border-chocolate-milk/30 text-xs md:text-sm text-center">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} Bake & Bloom. All Rights Reserved. Freshly baked in Sri Lanka.</p>
-          <p className="font-light">
-            Designed for <span className="text-cream font-semibold font-serif">Bake & Bloom</span> • Premium Homemade Brownies
-          </p>
+          <div className="flex flex-col md:items-end gap-1">
+            <p className="font-light">
+              Designed for <span className="text-cream font-semibold font-serif">Bake & Bloom</span> • Premium Homemade Brownies
+            </p>
+            <p className="text-[10px] text-cream/40 font-mono">
+              Created by Ahamed Mubarak - 0717895848
+            </p>
+          </div>
         </div>
       </footer>
 

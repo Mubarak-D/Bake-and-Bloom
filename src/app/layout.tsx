@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bakeandbloom.lk"),
   title: "Bake & Bloom | Premium Homemade Brownies",
   description: "Freshly baked homemade brownies crafted from premium ingredients and delivered straight to your doorstep. The perfect brownie gift boxes for any occasion.",
-  keywords: "homemade brownies, brownies in Sri Lanka, brownie gift boxes, fresh brownies delivery, chocolate brownies, Bake & Bloom brownies, Colombo desserts",
+  keywords: "homemade brownies, brownies in Sri Lanka, brownie gift boxes, fresh brownies delivery, chocolate brownies, Bake & Bloom brownies, Galle desserts",
   openGraph: {
     title: "Bake & Bloom | Premium Homemade Brownies",
     description: "Freshly baked homemade brownies crafted from premium ingredients and delivered straight to your doorstep.",
